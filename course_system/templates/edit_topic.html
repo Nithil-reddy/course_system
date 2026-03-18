@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Back Navigation -->
+<div style="margin-bottom: 24px;">
+    <a href="/course/{{ topic['course_id'] }}" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Back to
+        Course</a>
+</div>
+
+<div class="glass-card" style="max-width: 800px; margin: 0 auto;">
+    <h2 style="margin-bottom: 24px; color: var(--primary);">
+        <i class="fa-solid fa-pen-to-square"></i> Edit Module details
+    </h2>
+    <hr style="border: none; border-bottom: 1px solid var(--border); margin-bottom: 24px;">
+
+    <form action="/edit_topic/{{ topic.id }}" method="POST">
+        <div class="form-group">
+            <label class="form-label">Module Title</label>
+            <input type="text" name="title" value="{{ topic.title }}" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">YouTube Video Link</label>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">Current link: {{
+                topic.video_link }}</p>
+            <input type="text" name="video_link" value="{{ topic.video_link }}">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Material/Resource Link</label>
+            <input type="text" name="material_link" value="{{ topic.material_link }}">
+        </div>
+
+        <div style="margin-top: 32px; display: flex; justify-content: flex-end; gap: 16px;">
+            <a href="/course/{{ topic['course_id'] }}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Update Module</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

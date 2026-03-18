@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="margin-bottom: 24px;">
+       {% if session.get('role') == 'admin' %}
+       <a href="/admin" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+       {% else %}
+       <a href="/student" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+       {% endif %}
+</div>
+
+<div class="split-layout">
+       <!-- Center Profile Info -->
+       <div style="grid-column: 1 / -1; max-width: 800px; margin: 0 auto; width: 100%;">
+              <div class="glass-card"
+                     style="margin-bottom: 32px; text-align: center; border-top: 4px solid var(--primary);">
+                     <div
+                            style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 48px; margin: 0 auto 20px;">
+                            <i class="fa-solid fa-user-astronaut"></i>
+                     </div>
+
+                     <h2 style="margin-bottom: 8px;">{{ user.full_name }}</h2>
+                     <div
+                            style="display: flex; gap: 12px; justify-content: center; align-items: center; margin-bottom: 24px;">
+                            <span class="badge" style="background: rgba(79, 70, 229, 0.1); color: var(--primary);">@{{
+                                   user.username }}</span>
+                            <span class="badge {{ user.status }}">{{ user.status | capitalize }}</span>
+                     </div>
+
+                     <div
+                            style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: left; background: rgba(248, 250, 252, 0.5); padding: 24px; border-radius: var(--radius-md);">
+                            <div>
+                                   <span
+                                          style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Role</span>
+                                   <div style="font-weight: 500;"><i class="fa-solid fa-id-badge text-primary"
+                                                 style="margin-right: 6px;"></i> {{ user.role | capitalize }}</div>
+                            </div>
+                            <div>
+                                   <span
+                                          style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Email</span>
+                                   <div style="font-weight: 500;"><i class="fa-solid fa-envelope text-primary"
+                                                 style="margin-right: 6px;"></i> {{ user.email }}</div>
+                            </div>
+                            <div>
+                                   <span
+                                          style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Department</span>
+                                   <div style="font-weight: 500;"><i class="fa-solid fa-building text-primary"
+                                                 style="margin-right: 6px;"></i> {{ user.department }}</div>
+                            </div>
+                            {% if user.role == 'student' %}
+                            <div>
+                                   <span
+                                          style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Year
+                                          of Study</span>
+                                   <div style="font-weight: 500;"><i class="fa-solid fa-calendar text-primary"
+                                                 style="margin-right: 6px;"></i> Year {{ user.year }}</div>
+                            </div>
+                            {% endif %}
+                     </div>
+              </div>
+
+              <!-- Change Password Section -->
+              <div class="glass-card">
+                     <h3 style="margin-bottom: 24px;"><i class="fa-solid fa-shield-halved text-primary"></i> Security
+                            Settings</h3>
+
+                     <form action="/change_password" method="POST">
+                            <div class="form-group">
+                                   <label class="form-label">Current Password</label>
+                                   <input type="password" name="old_password" required placeholder="••••••••">
+                            </div>
+
+                            <div class="form-group">
+                                   <label class="form-label">New Password</label>
+                                   <input type="password" name="new_password" required placeholder="Ensure it's secure">
+                            </div>
+
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-lock"></i> Update
+                                   Password</button>
+                     </form>
+              </div>
+       </div>
+</div>
+{% endblock %}

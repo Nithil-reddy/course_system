@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savant - Premium LMS</title>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Dynamic Background -->
+<div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+</div>
+
+<header class="top-header">
+    <a href="/" class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Savant.</span>
+    </a>
+    
+    <div class="header-right">
+        {% if session.get("username") %}
+            <a href="/profile" class="user-name" style="text-decoration: none;">
+                <i class="fa-solid fa-circle-user"></i>
+                <span>{{ session["username"] }}</span>
+            </a>
+            
+            {% if session.get("role") == "admin" %}
+                <a href="/admin" class="btn btn-secondary btn-icon-only" title="Dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </a>
+            {% elif session.get("role") == "student" %}
+                <a href="/student" class="btn btn-secondary btn-icon-only" title="Dashboard">
+                    <i class="fa-solid fa-book-open"></i>
+                </a>
+            {% endif %}
+            
+            <a href="/logout" class="btn btn-danger btn-icon-only" title="Logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+        {% else %}
+            <a href="/" class="btn btn-secondary">Login</a>
+            <a href="/signup" class="btn btn-primary">Sign Up</a>
+        {% endif %}
+    </div>
+</header>
+
+<main class="main-wrapper">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {% if category == 'success' %}
+                            <i class="fa-solid fa-check-circle"></i>
+                        {% elif category == 'error' or category == 'danger' %}
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                        {% elif category == 'warning' %}
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        {% else %}
+                            <i class="fa-solid fa-circle-info"></i>
+                        {% endif %}
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<script>
+    // Simple script to auto-dismiss flash messages after 5 seconds
+    setTimeout(function() {
+        const flashes = document.querySelectorAll('.alert');
+        flashes.forEach(flash => {
+            flash.style.opacity = '0';
+            flash.style.transform = 'translateY(-10px)';
+            flash.style.transition = 'all 0.4s ease';
+            setTimeout(() => flash.remove(), 400);
+        });
+    }, 5000);
+</script>
+
+</body>
+</html>

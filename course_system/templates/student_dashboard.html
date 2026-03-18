@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex-between">
+    <div>
+        <h1 class="page-title">Welcome, {{ session['username'] }}</h1>
+        <p class="page-subtitle">Ready to continue your personalized learning journey?</p>
+    </div>
+</div>
+
+<!-- Recommended / Enrolled Courses -->
+<div class="glass-card"
+    style="margin-bottom: 48px; background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(14, 165, 233, 0.05)); border: 1px solid rgba(79, 70, 229, 0.2);">
+    <h3 style="margin-bottom: 24px; display: flex; align-items: center; gap: 8px;">
+        <i class="fa-solid fa-graduation-cap text-primary"></i> Your Active Enrollments
+    </h3>
+
+    {% set has_enrolled = false %}
+    <div class="course-grid">
+        {% for course in courses %}
+        {% if course.id in enrolled_ids %}
+        {% set has_enrolled = true %}
+        <div class="course-card" style="border-color: var(--primary);">
+            <div class="course-img-wrapper" style="height: 140px;">
+                {% if course.thumbnail %}
+                <img src="{{ course.thumbnail }}" alt="{{ course.title }}">
+                {% else %}
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Default">
+                {% endif %}
+                <div class="course-badge" style="background: var(--primary); color: white;"><i
+                        class="fa-solid fa-check"></i> Enrolled</div>
+            </div>
+            <div class="course-content">
+                <h4 style="font-size: 1.1rem; margin-bottom: 4px;">{{ course.title }}</h4>
+                <p style="margin-bottom: 12px; font-size: 0.8rem;">{{ course.description | truncate(80) }}</p>
+
+                <div class="actions">
+                    <a href="/course/{{ course.id }}" class="btn btn-primary" style="flex: 1;"><i
+                            class="fa-solid fa-play"></i> Continue Learning</a>
+                    <a href="/unenroll/{{ course.id }}" class="btn btn-danger btn-icon-only" title="Unenroll"
+                        onclick="return confirm('Are you sure you want to drop this course?');"><i
+                            class="fa-solid fa-minus"></i></a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    {% if not has_enrolled %}
+    <div class="empty-state" style="background: rgba(255,255,255,0.5); padding: 32px 16px;">
+        <i class="fa-solid fa-seedling text-success" style="font-size: 32px; margin-bottom: 12px;"></i>
+        <h4 style="margin: 0 0 8px;">No Enrollments Yet</h4>
+        <p style="margin: 0; font-size: 0.9rem;">Explore the course catalog below to start learning.</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Explore All Courses -->
+<h3 style="margin-bottom: 24px;">Explore Course Catalog</h3>
+
+<div class="course-grid">
+    {% for course in courses %}
+    {% if course.id not in enrolled_ids %}
+    <div class="course-card">
+        <div class="course-img-wrapper">
+            {% if course.thumbnail %}
+            <img src="{{ course.thumbnail }}" alt="{{ course.title }}">
+            {% else %}
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Default">
+            {% endif %}
+        </div>
+
+        <div class="course-content">
+            <h4>{{ course.title }}</h4>
+            <p>{{ course.description | truncate(120) }}</p>
+
+            <div class="actions">
+                <a href="/enroll/{{ course.id }}" class="btn btn-secondary" style="flex: 1;"><i
+                        class="fa-solid fa-plus"></i> Enroll Now</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+</div>
+
+{% endblock %}

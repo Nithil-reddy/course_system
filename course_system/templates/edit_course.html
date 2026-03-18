@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Back Navigation -->
+<div style="margin-bottom: 24px;">
+    <a href="/admin" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+
+<div class="glass-card" style="max-width: 800px; margin: 0 auto;">
+    <h2 style="margin-bottom: 24px; color: var(--primary);">
+        <i class="fa-solid fa-pen-to-square"></i> Edit Course details
+    </h2>
+    <hr style="border: none; border-bottom: 1px solid var(--border); margin-bottom: 24px;">
+
+    <form action="/edit_course/{{ course.id }}" method="POST">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="form-group">
+                <label class="form-label">Course Title</label>
+                <input type="text" name="title" value="{{ course.title }}" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Thumbnail URL</label>
+                <input type="text" name="thumbnail" value="{{ course.thumbnail }}">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Course Description</label>
+            <textarea name="description" required rows="6">{{ course.description }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Visual Template Style</label>
+            <select name="template">
+                <option value="modern" {% if course.template=='modern' %}selected{% endif %}>Modern Gradient
+                    (Recommended)</option>
+                <option value="classic" {% if course.template=='classic' %}selected{% endif %}>Classic Minimal</option>
+                <option value="dark" {% if course.template=='dark' %}selected{% endif %}>Dark Theme</option>
+            </select>
+        </div>
+
+        <div style="margin-top: 32px; display: flex; justify-content: flex-end; gap: 16px;">
+            <a href="/course/{{ course.id }}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Update Course</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

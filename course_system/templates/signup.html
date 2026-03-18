@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container" style="max-width: 600px;">
+    <div class="glass-card">
+        <div class="auth-header" style="margin-bottom: 20px;">
+            <i class="fa-solid fa-user-plus"></i>
+            <h2>Create an Account</h2>
+            <p class="page-subtitle">Join Savant LMS Platform</p>
+        </div>
+
+        <form action="/signup" method="POST">
+            <!-- Role Selection Cards -->
+            <label class="form-label">I am a...</label>
+            <div class="role-cards">
+                <label class="role-card-label">
+                    <input type="radio" name="role" value="student" checked>
+                    <div class="role-card">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span>Student</span>
+                    </div>
+                </label>
+
+                <label class="role-card-label">
+                    <input type="radio" name="role" value="admin">
+                    <div class="role-card">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span>Administrator</span>
+                    </div>
+                </label>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" name="full_name" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="username" placeholder="johndoe123" required>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" placeholder="john@university.edu" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+                <div class="form-group">
+                    <label class="form-label">Department</label>
+                    <input type="text" name="department" placeholder="e.g. Computer Science" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Year of Study</label>
+                    <select name="year"
+                        style="width: 100%; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;">
+                        <option value="">Select Year</option>
+                        <option value="1">1st Year</option>
+                        <option value="2">2nd Year</option>
+                        <option value="3">3rd Year</option>
+                        <option value="4">4th Year</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date" name="dob">
+                </div>
+            </div>
+
+            <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 24px;">Note: Year of study and Date
+                of Birth are optional for administrators.</p>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Create Account <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 24px; color: var(--text-muted); font-size: 0.875rem;">
+            Already have an account? <a href="/"
+                style="color: var(--primary); font-weight: 600; text-decoration: none;">Log in</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

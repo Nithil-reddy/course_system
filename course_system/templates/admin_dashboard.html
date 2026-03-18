@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex-between" style="margin-bottom: 32px;">
+    <div>
+        <h1 class="page-title">Admin Command Center</h1>
+        <p class="page-subtitle" style="margin-bottom: 0;">Manage your platform's users and courses.</p>
+    </div>
+
+    <div style="display: flex; gap: 12px; align-items: center;">
+        <i class="fa-solid fa-clock text-muted"></i>
+        <span style="color: var(--text-muted); font-weight: 500;" id="current-time"></span>
+    </div>
+</div>
+
+<!-- Stats Grid -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+        <h4>Total Users Approved</h4>
+        <p>Active</p>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--warning);"><i
+                class="fa-solid fa-user-clock"></i></div>
+        <h4>Pending Approvals</h4>
+        <p>{{ pending_users | length }}</p>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success);"><i
+                class="fa-solid fa-book-bookmark"></i></div>
+        <h4>Total Courses</h4>
+        <p>{{ courses | length }}</p>
+    </div>
+</div>
+
+<div class="flex-between" style="margin-top: 48px; margin-bottom: 24px;">
+    <h3>Pending User Approvals</h3>
+</div>
+
+<div class="table-container" style="margin-bottom: 48px;">
+    {% if pending_users %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Department</th>
+                <th style="text-align: right;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in pending_users %}
+            <tr>
+                <td>
+                    <div style="font-weight: 600; color: var(--text-main);">{{ u.full_name }}</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">{{ u.email }}</div>
+                </td>
+                <td>
+                    <span class="badge pending">
+                        <i class="fa-solid fa-circle-notch fa-spin"></i> {{ u.role | capitalize }}
+                    </span>
+                </td>
+                <td>{{ u.department }}</td>
+                <td style="text-align: right;">
+                    <a href="/approve/{{ u.id }}" class="btn btn-success"><i class="fa-solid fa-check"></i> Approve</a>
+                    <a href="/reject/{{ u.id }}" class="btn btn-danger"><i class="fa-solid fa-xmark"></i> Reject</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <i class="fa-solid fa-check-double text-success"></i>
+        <h3>All Caught Up!</h3>
+        <p>There are no pending user approvals at the moment.</p>
+    </div>
+    {% endif %}
+</div>
+
+<div class="flex-between">
+    <h3>Course Management</h3>
+    <a href="#add-course" class="btn btn-primary"
+        onclick="document.getElementById('add-course-form').style.display='block';">
+        <i class="fa-solid fa-plus"></i> Create New Course
+    </a>
+</div>
+
+<!-- Add Course Form (Hidden by default, shown via click) -->
+<div id="add-course-form" class="glass-card"
+    style="display: none; margin-bottom: 32px; animation: scaleIn 0.3s ease-out;">
+    <div class="flex-between">
+        <h4 style="margin: 0;"><i class="fa-solid fa-book-open"></i> Create a New Course</h4>
+        <button onclick="document.getElementById('add-course-form').style.display='none';"
+            class="btn btn-secondary btn-icon-only"><i class="fa-solid fa-times"></i></button>
+    </div>
+    <hr style="border: none; border-bottom: 1px solid var(--border); margin: 16px 0;">
+
+    <form action="/add_course" method="POST">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="form-group">
+                <label class="form-label">Course Title</label>
+                <input type="text" name="title" required placeholder="e.g. Introduction to Python">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Thumbnail URL (Optional)</label>
+                <input type="text" name="thumbnail" placeholder="https://example.com/image.png">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Course Description</label>
+            <textarea name="description" required placeholder="Describe what this course covers..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Visual Template Style</label>
+            <select name="template">
+                <option value="modern">Modern Gradient (Recommended)</option>
+                <option value="classic">Classic Minimal</option>
+                <option value="dark">Dark Theme</option>
+            </select>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end;">
+            <button type="submit" class="btn btn-success"><i class="fa-solid fa-check"></i> Save Course</button>
+        </div>
+    </form>
+</div>
+
+<!-- Grid of existing courses -->
+{% if courses %}
+<div class="course-grid">
+    {% for course in courses %}
+    <div class="course-card">
+        <div class="course-img-wrapper">
+            {% if course.thumbnail %}
+            <img src="{{ course.thumbnail }}" alt="{{ course.title }}">
+            {% else %}
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Default Course Image">
+            {% endif %}
+            <div class="course-badge"><i class="fa-solid fa-clone"></i> {{ course.template | capitalize }}</div>
+        </div>
+
+        <div class="course-content">
+            <h4>{{ course.title }}</h4>
+            <p>{{ course.description | truncate(100) }}</p>
+
+            <div class="actions">
+                <a href="/course/{{ course.id }}" class="btn btn-primary" style="flex: 1;"><i
+                        class="fa-solid fa-eye"></i> View</a>
+                <a href="/edit_course/{{ course.id }}" class="btn btn-secondary btn-icon-only" title="Edit"><i
+                        class="fa-solid fa-pen"></i></a>
+                <a href="/delete_course/{{ course.id }}" class="btn btn-danger btn-icon-only" title="Delete"
+                    onclick="return confirm('Are you sure you want to delete this course?');"><i
+                        class="fa-solid fa-trash"></i></a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state" style="margin-top: 24px;">
+    <i class="fa-solid fa-folder-open"></i>
+    <h3>No Courses Found</h3>
+    <p>No courses have been created yet. Click "Create New Course" above to get started.</p>
+</div>
+{% endif %}
+
+<script>
+    // Live time for admin dashboard
+    setInterval(() => {
+        document.getElementById('current-time').innerText = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    }, 1000);
+</script>
+{% endblock %}
